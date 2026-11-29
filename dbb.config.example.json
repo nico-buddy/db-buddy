@@ -1,0 +1,38 @@
+{
+  "defaultProfile": "dev",
+  "profiles": {
+    "dev": {
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "readonly",
+      "passwordEnv": "DBB_DEV_PASSWORD",
+      "defaultDatabase": "crm",
+      "databases": ["crm", "oa"],
+      "ssl": { "enabled": false, "rejectUnauthorized": true }
+    },
+    "prod": {
+      "host": "db.example.com",
+      "port": 3306,
+      "user": "readonly",
+      "passwordEnv": "DBB_PROD_PASSWORD",
+      "defaultDatabase": "crm",
+      "databases": ["crm", "information_schema"]
+    }
+  },
+  "guard": {
+    "defaultLimit": 1000,
+    "maxLimit": 10000,
+    "fullScanRowThreshold": 10000,
+    "maxRowBytes": 1048576,
+    "maxTotalBytes": 16777216,
+    "preExplain": true
+  },
+  "output": {
+    "format": "auto",
+    "maxColWidth": 60
+  },
+  "audit": {
+    "enabled": true,
+    "path": "dbb-audit.jsonl"
+  }
+}

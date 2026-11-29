@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+dbb.config.json
+dbb.config.json.tmp-*
+logs/
+*.log
+dbb-audit.jsonl
+.env.*
+*.pem
+*.key
+.workbuddy-ai/

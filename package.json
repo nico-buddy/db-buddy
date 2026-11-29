@@ -1,0 +1,41 @@
+{
+  "name": "db-buddy",
+  "version": "0.1.0",
+  "description": "Read-only multi-database MySQL CLI for humans and AI agents",
+  "bin": {
+    "dbb": "dist/cli.js"
+  },
+  "main": "dist/main.js",
+  "files": [
+    "dist",
+    "dbb.config.example.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "test": "jest --runInBand",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "keywords": [
+    "mysql",
+    "cli",
+    "read-only",
+    "mcp-alternative"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "mysql2": "^3.23.1",
+    "node-sql-parser": "^5.4.0",
+    "string-width": "^4.2.3"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.1.1",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "typescript": "5.7"
+  }
+}
