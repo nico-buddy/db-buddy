@@ -2,6 +2,30 @@
 
 低依赖的命令行工具，用受控的方式查询 MySQL。设计上只读：**只放行 SELECT / EXPLAIN / SHOW / DESCRIBE**，写语句在解析阶段就被拒绝，不会发给数据库。既能在终端被人直接使用，也能被流水线里的 AI agent 调用。
 
+## 作为 Plugin 安装（AI agent 推荐）
+
+CLI `undefined` 随 plugin 包一起分发在插件根目录 `bin/`，插件启用后自动进入 PATH，无需 `npm link`。同时附带 `undefined` skill，让 agent 知道在什么场景用哪个命令。
+
+发布包由 GitHub Actions 构建（tag `v*` 或手动触发 CI），四种格式同时产出：
+
+| 目标 | Manifest 位置 |
+|---|---|
+| WorkBuddy / CodeBuddy | `.codebuddy-plugin/plugin.json` |
+| Claude Code | `.claude-plugin/plugin.json` |
+| Cursor | `.cursor-plugin/plugin.json` |
+| Agent Plugins 开放标准 | 根目录 `plugin.json` |
+
+CI 只上传构建产物 artifact（`buddy-plugin-packages`），不推送市场仓库。想随更新保留自己的场景，请用 buddy-kit 安装：
+
+```bash
+npm install -g github:nico-buddy/buddy-kit
+buddy-kit catalog add gh https://github.com/nico-buddy --scan
+buddy-kit install db-query@gh
+buddy-kit scenario path db-query   # 查看可写的场景目录
+```
+
+skill 的 `scenarios/` 目录归使用者所有：新建 `xxx.md` 并在 `INDEX.md` 登记触发条件即可，无需改 `SKILL.md`，安装/更新也不会覆盖它。发布包只带空模板，你本地写的场景不会被打包出去。
+
 ## 安装
 
 需要 Node.js >= 20.12。包没有发布到 npm，从源码安装：

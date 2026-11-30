@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "db-query",
+  "version_string": "0.1.0",
+  "description": "只读多数据库（MySQL）查询 CLI（dbb）与路由 playbook",
+  "cli": {
+    "bin": "dbb",
+    "path": ".",
+    "bundle": "dist/dbb"
+  },
+  "playbook": {
+    "skill": "db-query-playbook",
+    "base": "skills/base"
+  },
+  "targets": [
+    "workbuddy",
+    "claude-code",
+    "cursor",
+    "agent-plugin"
+  ]
+}
